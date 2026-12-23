@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WYU E-Sports Association | West Yangon University</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Rajdhani & Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#ffffff',
+            mint: '#f4f7f5',
+            sage: '#eef4f0',
+            brand: {
+              forest: '#14532d',
+              emerald: '#15803d',
+              bright: '#16a34a',
+              soft: '#dcfce7',
+              border: '#bbf7d0'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+            display: ['Rajdhani', 'Noto Sans Myanmar', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+    }
+    .font-display {
+      font-family: 'Rajdhani', 'Noto Sans Myanmar', sans-serif;
+    }
+    html[lang="my"] body {
+      line-height: 1.7;
+    }
+    /* Subtle geometric green grid background for Hero */
+    .wyu-grid {
+      background-image: linear-gradient(to right, rgba(21, 128, 61, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(21, 128, 61, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    /* Elevated card hover effect */
+    .wyu-card {
+      transition: all 0.25s ease;
+    }
+    .wyu-card:hover {
+      border-color: #16a34a;
+      box-shadow: 0 12px 28px -8px rgba(21, 128, 61, 0.16);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-emerald selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-brand-border/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Top-Left WYU Logo Container -->
+      <a href="#home" class="flex items-center gap-3">
+        <div class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-brand-border bg-brand-soft shadow-sm">
+          <!-- Actual school logo (upload wyu-logo.png to GitHub root) -->
+          <img
+            src="wyu-logo.png"
+            alt="WYU Logo"
+            class="h-full w-full object-contain p-1"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <!-- Fallback SVG Shield Emblem -->
+          <svg class="hidden h-7 w-7 text-brand-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 2.18l6 2.25v4.66c0 4.08-2.61 7.91-6 8.91-3.39-1-6-4.83-6-8.91V6.43l6-2.25z"/>
+            <path d="M12 7l-3 5h2.2l-.7 4 3.5-5H11.8l.2-4z" fill="#16a34a"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-xl font-bold tracking-wider text-brand-forest">WYU ESPORTS</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-emerald">West Yangon University</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-600 md:flex">
+        <a href="#home" data-i18n="nav_home" class="transition hover:text-brand-emerald">Home</a>
+        <a href="#about" data-i18n="nav_about" class="transition hover:text-brand-emerald">About</a>
+        <a href="#games" data-i18n="nav_games" class="transition hover:text-brand-emerald">Games</a>
+        <a href="#tournaments" data-i18n="nav_tournaments" class="transition hover:text-brand-emerald">Tournaments</a>
+        <a href="#join" data-i18n="nav_join" class="transition hover:text-brand-emerald">Join Us</a>
+      </nav>
+
+      <!-- Language Switcher, CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Language Toggle Pill -->
+        <button id="lang-toggle-btn" type="button" aria-label="Switch Language"
+          class="flex items-center rounded-full border border-brand-border bg-mint p-0.5 text-[11px] font-bold transition hover:border-brand-emerald">
+          <span id="lang-en-pill" class="rounded-full bg-brand-emerald px-2.5 py-1 text-white transition">EN</span>
+          <span id="lang-mm-pill" class="rounded-full px-2.5 py-1 text-slate-600 transition">မြန်မာ</span>
+        </button>
+
+        <a href="#join" data-i18n="nav_apply" class="hidden rounded-lg bg-brand-forest px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-brand-emerald sm:inline-block">
+          Apply Now
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle menu" class="rounded-lg border border-brand-border p-2 text-brand-forest transition hover:bg-brand-soft md:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden border-t border-brand-border bg-white px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-3 text-sm font-semibold text-slate-700">
+        <a href="#home" data-i18n="nav_home" class="mobile-link py-1 hover:text-brand-emerald">Home</a>
+        <a href="#about" data-i18n="nav_about" class="mobile-link py-1 hover:text-brand-emerald">About</a>
+        <a href="#games" data-i18n="nav_games" class="mobile-link py-1 hover:text-brand-emerald">Games</a>
+        <a href="#tournaments" data-i18n="nav_tournaments" class="mobile-link py-1 hover:text-brand-emerald">Tournaments</a>
+        <a href="#join" data-i18n="nav_join" class="mobile-link py-1 hover:text-brand-emerald">Join Us</a>
+        <a href="#join" data-i18n="nav_apply" class="mobile-link mt-2 inline-block rounded-lg bg-brand-forest px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white">
+          Apply Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="wyu-grid relative overflow-hidden border-b border-brand-border bg-gradient-to-b from-mint to-white py-16 sm:py-24 lg:py-28">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-soft/70 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-emerald-100/60 blur-3xl"></div>
+
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <!-- Left Content -->
+      <div class="lg:col-span-7">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-forest">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-brand-bright"></span>
+          <span data-i18n="hero_badge">Official Student E-Sports Hub</span>
+        </div>
+
+        <h1 class="font-display text-5xl font-bold uppercase leading-[0.98] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+          <span data-i18n="hero_title_1">Unity.</span><br />
+          <span data-i18n="hero_title_2" class="text-brand-emerald">Strategy.</span><br />
+          <span data-i18n="hero_title_3" class="text-brand-forest">Victory.</span>
+        </h1>
+
+        <p data-i18n="hero_desc" class="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          Welcome to the <strong class="text-brand-forest">West Yangon University (WYU) E-Sports Association</strong>. Connect with campus players, compete in organized tournaments, and represent our university in MLBB, PUBG Mobile, and eFootball.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href="#join" data-i18n="hero_cta_join" class="rounded-lg bg-brand-forest px-7 py-3.5 text-center text-sm font-bold uppercase tracking-wider text-white shadow-md shadow-brand-forest/20 transition hover:bg-brand-emerald">
+            Join Association
+          </a>
+          <a href="#tournaments" data-i18n="hero_cta_tournaments" class="rounded-lg border border-brand-border bg-white px-7 py-3.5 text-center text-sm font-bold uppercase tracking-wider text-brand-forest transition hover:border-brand-emerald hover:bg-brand-soft">
+            View Tournaments
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Highlight Card -->
+      <div class="lg:col-span-5">
+        <div class="wyu-card rounded-2xl border border-brand-border bg-white p-6 shadow-xl shadow-emerald-900/5 sm:p-7">
+          <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+            <span data-i18n="featured_label" class="text-xs font-bold uppercase tracking-widest text-brand-emerald">Featured Tournament</span>
+            <span data-i18n="status_reg_open" class="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11px] font-bold text-brand-forest">Registration Open</span>
+          </div>
+          <h3 data-i18n="featured_title" class="font-display text-2xl font-bold uppercase text-slate-900">MLBB VEC 2026 Campus Qualifier</h3>
+          <p data-i18n="featured_desc" class="mt-2 text-sm text-slate-600">Form your 5-player roster and battle to represent West Yangon University on the official stage.</p>
+          <div class="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-brand-border/70 bg-mint p-4 text-center">
+            <div>
+              <div class="font-display text-xl font-bold text-brand-forest">JAN 18</div>
+              <div data-i18n="featured_date_label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Start Date</div>
+            </div>
+            <div class="border-l border-brand-border">
+              <div class="font-display text-xl font-bold text-brand-emerald">BO3 / BO5</div>
+              <div data-i18n="featured_format_label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Format</div>
+            </div>
+          </div>
+          <button onclick="openRulesModal('mlbb')" data-i18n="btn_view_rules" class="mt-5 w-full rounded-lg border border-brand-emerald bg-brand-soft/60 py-2.5 text-xs font-bold uppercase tracking-wider text-brand-forest transition hover:bg-brand-emerald hover:text-white">
+            View Rulebook
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Stats Bar -->
+  <section class="border-b border-brand-border bg-white">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-brand-border/70 sm:grid-cols-4 sm:divide-y-0">
+      <div class="p-6 text-center sm:p-8">
+        <div class="font-display text-4xl font-bold text-brand-forest sm:text-5xl">300<span class="text-brand-bright">+</span></div>
+        <div data-i18n="stat_members" class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Members</div>
+      </div>
+      <div class="p-6 text-center sm:p-8">
+        <div class="font-display text-4xl font-bold text-brand-forest sm:text-5xl">10<span class="text-brand-bright">+</span></div>
+        <div data-i18n="stat_tournaments" class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Tournaments</div>
+      </div>
+      <div class="p-6 text-center sm:p-8">
+        <div class="font-display text-4xl font-bold text-brand-forest sm:text-5xl">3</div>
+        <div data-i18n="stat_games" class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Core Games</div>
+      </div>
+      <div class="p-6 text-center sm:p-8">
+        <div class="font-display text-4xl font-bold text-brand-forest sm:text-5xl">2025</div>
+        <div data-i18n="stat_founded" class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Founded</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="bg-mint py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div data-i18n="about_kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">About Us</div>
+          <h2 data-i18n="about_title" class="mt-2 font-display text-3xl font-bold uppercase text-brand-forest sm:text-4xl">West Yangon University E-Sports Association</h2>
+          <p data-i18n="about_p1" class="mt-4 leading-relaxed text-slate-700">
+            Founded by students for students at our Htantabin Township campus, the <strong class="text-slate-900">WYU E-Sports Association</strong> brings together competitive and casual gamers from every major and year. We promote healthy gaming culture, teamwork, and sportsmanship.
+          </p>
+          <p data-i18n="about_p2" class="mt-3 leading-relaxed text-slate-600">
+            From weekly custom scrims to official inter-university qualifiers, we give students a structured platform to grow as players, shoutcasters, and event organizers.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+          <div class="rounded-xl border border-brand-border bg-white p-5 shadow-sm">
+            <div data-i18n="pillar_1_title" class="font-display text-lg font-bold uppercase text-brand-forest">01. Community</div>
+            <p data-i18n="pillar_1_desc" class="mt-1.5 text-sm text-slate-600">A welcoming campus network to meet teammates and build lasting friendships.</p>
+          </div>
+          <div class="rounded-xl border border-brand-border bg-white p-5 shadow-sm">
+            <div data-i18n="pillar_2_title" class="font-display text-lg font-bold uppercase text-brand-forest">02. Fair Play</div>
+            <p data-i18n="pillar_2_desc" class="mt-1.5 text-sm text-slate-600">Transparent rules, verified rosters, and respectful competition in every bracket.</p>
+          </div>
+          <div class="rounded-xl border border-brand-border bg-white p-5 shadow-sm">
+            <div data-i18n="pillar_3_title" class="font-display text-lg font-bold uppercase text-brand-forest">03. Skill Growth</div>
+            <p data-i18n="pillar_3_desc" class="mt-1.5 text-sm text-slate-600">Regular practice lobbies and strategy sharing with experienced captains.</p>
+          </div>
+          <div class="rounded-xl border border-brand-border bg-white p-5 shadow-sm">
+            <div data-i18n="pillar_4_title" class="font-display text-lg font-bold uppercase text-brand-forest">04. Media & Design</div>
+            <p data-i18n="pillar_4_desc" class="mt-1.5 text-sm text-slate-600">Roles for student graphic designers, video editors, and live shoutcasters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games & Divisions -->
+  <section id="games" class="border-t border-brand-border bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 text-center">
+        <div data-i18n="games_kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">Our Divisions</div>
+        <h2 data-i18n="games_title" class="mt-2 font-display text-3xl font-bold uppercase text-brand-forest sm:text-4xl">Games & Divisions</h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- MLBB -->
+        <div class="wyu-card flex flex-col justify-between rounded-2xl border border-brand-border bg-sage p-6">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-brand-emerald px-3 py-1 text-xs font-bold uppercase text-white">5v5 MOBA</span>
+              <span data-i18n="status_recruiting" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-brand-forest">Recruiting</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold uppercase text-slate-900">Mobile Legends: Bang Bang</h3>
+            <p data-i18n="game_mlbb_desc" class="mt-2 text-sm text-slate-600">Our flagship division featuring structured 5-player squads, weekly scrims, and campus qualifiers.</p>
+          </div>
+          <a href="#join" class="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-forest hover:text-brand-emerald">
+            <span data-i18n="game_mlbb_cta">Apply for MLBB</span> <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- PUBG Mobile -->
+        <div class="wyu-card flex flex-col justify-between rounded-2xl border border-brand-border bg-sage p-6">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-brand-emerald px-3 py-1 text-xs font-bold uppercase text-white">Battle Royale</span>
+              <span data-i18n="status_recruiting" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-brand-forest">Recruiting</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold uppercase text-slate-900">PUBG Mobile</h3>
+            <p data-i18n="game_pubg_desc" class="mt-2 text-sm text-slate-600">Tactical custom rooms across Erangel, Miramar, and Sanhok testing squad comms and rotations.</p>
+          </div>
+          <a href="#join" class="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-forest hover:text-brand-emerald">
+            <span data-i18n="game_pubg_cta">Apply for PUBG Mobile</span> <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- eFootball -->
+        <div class="wyu-card flex flex-col justify-between rounded-2xl border border-brand-border bg-sage p-6">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-brand-emerald px-3 py-1 text-xs font-bold uppercase text-white">1v1 Sports</span>
+              <span data-i18n="status_tryouts" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-brand-forest">Open Tryouts</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold uppercase text-slate-900">eFootball</h3>
+            <p data-i18n="game_ef_desc" class="mt-2 text-sm text-slate-600">Competitive solo football matches where tactics and quick reflexes crown the WYU champion.</p>
+          </div>
+          <a href="#join" class="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-forest hover:text-brand-emerald">
+            <span data-i18n="game_ef_cta">Apply for eFootball</span> <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tournaments & Events -->
+  <section id="tournaments" class="border-t border-brand-border bg-mint py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div data-i18n="tourn_kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">Compete</div>
+          <h2 data-i18n="tourn_title" class="mt-2 font-display text-3xl font-bold uppercase text-brand-forest sm:text-4xl">Tournaments & Events</h2>
+        </div>
+        <a href="#join" data-i18n="tourn_sub_cta" class="text-xs font-bold uppercase tracking-wider text-slate-600 transition hover:text-brand-emerald">
+          Register as Member &rarr;
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <!-- Tournament 1: MLBB VEC Qualifier -->
+        <div class="wyu-card flex flex-col justify-between rounded-2xl border border-brand-border bg-white p-6 shadow-sm sm:p-7">
+          <div>
+            <div class="mb-3 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-500">Jan 18 – Jan 25, 2026</span>
+              <span data-i18n="status_reg_open" class="rounded-full bg-brand-soft px-2.5 py-0.5 font-bold text-brand-forest">Registration Open</span>
+            </div>
+            <h3 data-i18n="tourn_1_title" class="font-display text-2xl font-bold uppercase text-slate-900">MLBB VEC Qualifier</h3>
+            <p data-i18n="tourn_1_desc" class="mt-2 text-sm text-slate-600">Official West Yangon University qualifier. The winning squad advances as the official WYU representative team.</p>
+          </div>
+          <button onclick="openRulesModal('mlbb')" data-i18n="btn_rules" class="mt-6 w-full rounded-lg bg-brand-forest py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand-emerald">
+            Open Rulebook
+          </button>
+        </div>
+
+        <!-- Tournament 2: PUBG Mobile Cup -->
+        <div class="wyu-card flex flex-col justify-between rounded-2xl border border-brand-border bg-white p-6 shadow-sm sm:p-7">
+          <div>
+            <div class="mb-3 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-500">Feb 14, 2026</span>
+              <span data-i18n="status_upcoming" class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-800">Upcoming</span>
+            </div>
+            <h3 data-i18n="tourn_2_title" class="font-display text-2xl font-bold uppercase text-slate-900">PUBG Mobile Cup</h3>
+            <p data-i18n="tourn_2_desc" class="mt-2 text-sm text-slate-600">4-map custom room championship open to all WYU students. Squads of 4 with verified mobile-only fair play.</p>
+          </div>
+          <button onclick="openRulesModal('pubg')" data-i18n="btn_rules" class="mt-6 w-full rounded-lg bg-brand-forest py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand-emerald">
+            Open Rulebook
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Member Application Form -->
+  <section id="join" class="border-t border-brand-border bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center">
+        <div data-i18n="join_kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">Join The Squad</div>
+        <h2 data-i18n="join_title" class="mt-2 font-display text-3xl font-bold uppercase text-brand-forest sm:text-4xl">Member Application</h2>
+        <p data-i18n="join_desc" class="mt-2 text-sm text-slate-600">Open to all current West Yangon University students. Submit your details below.</p>
+      </div>
+
+      <div class="rounded-2xl border border-brand-border bg-mint p-6 shadow-sm sm:p-8">
+        <form id="application-form" class="space-y-5" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="fullName" data-i18n="form_name" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Full Name *</label>
+              <input type="text" id="fullName" required data-i18n-placeholder="ph_name" placeholder="e.g., Kyaw Zin Htet"
+                class="w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-emerald focus:outline-none focus:ring-2 focus:ring-brand-soft" />
+            </div>
+            <div>
+              <label for="majorYear" data-i18n="form_major" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Major & Year *</label>
+              <input type="text" id="majorYear" required data-i18n-placeholder="ph_major" placeholder="e.g., Physics - 3rd Year"
+                class="w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-emerald focus:outline-none focus:ring-2 focus:ring-brand-soft" />
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="studentId" data-i18n="form_sid" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Student ID *</label>
+              <input type="text" id="studentId" required data-i18n-placeholder="ph_sid" placeholder="e.g., WYU-2025-1042"
+                class="w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-emerald focus:outline-none focus:ring-2 focus:ring-brand-soft" />
+            </div>
+            <div>
+              <label for="preferredGame" data-i18n="form_game" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Preferred Game *</label>
+              <select id="preferredGame" required
+                class="w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-brand-emerald focus:outline-none focus:ring-2 focus:ring-brand-soft">
+                <option value="" data-i18n="opt_select">Select a Division</option>
+                <option value="MLBB">MLBB (Mobile Legends: Bang Bang)</option>
+                <option value="PUBG Mobile">PUBG Mobile</option>
+                <option value="eFootball">eFootball</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="ign" data-i18n="form_ign" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">In-Game Name / ID *</label>
+              <input type="text" id="ign" required data-i18n-placeholder="ph_ign" placeholder="e.g., WYU_Leaf (12345678)"
+                class="w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-emerald focus:outline-none focus:ring-2 focus:ring-brand-soft" />
+            </div>
+            <div>
+              <label for="contact" data-i18n="form_contact" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Telegram / Phone *</label>
+              <input type="text" id="contact" required data-i18n-placeholder="ph_contact" placeholder="e.g., @username or 09xxxxxxxxx"
+                class="w-full rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-emerald focus:outline-none focus:ring-2 focus:ring-brand-soft" />
+            </div>
+          </div>
+
+          <div id="form-error" data-i18n="form_error" class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+            Please fill in all required fields before submitting your application.
+          </div>
+
+          <button type="submit" data-i18n="form_submit" class="w-full rounded-lg bg-brand-forest py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-md shadow-brand-forest/15 transition hover:bg-brand-emerald">
+            Submit Application
+          </button>
+        </form>
+
+        <!-- Success Confirmation State -->
+        <div id="form-success" class="hidden py-6 text-center">
+          <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-brand-emerald">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 data-i18n="success_title" class="font-display text-2xl font-bold uppercase text-brand-forest">Application Received!</h3>
+          <p class="mt-2 text-sm text-slate-600">
+            <span data-i18n="success_p1">Thank you,</span> <span id="confirm-name" class="font-bold text-brand-forest"></span>!
+            <span data-i18n="success_p2">Your application for the</span> <span id="confirm-game" class="font-bold text-slate-900"></span>
+            <span data-i18n="success_p3">division has been recorded. Our admins will contact you soon via Telegram/Phone.</span>
+          </p>
+          <button id="reset-form-btn" data-i18n="btn_another" class="mt-6 rounded-lg border border-brand-border bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-brand-forest transition hover:border-brand-emerald hover:bg-brand-soft">
+            Submit Another Application
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-brand-border bg-sage py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+      <!-- Footer University Badge -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-brand-border bg-white">
+          <img
+            src="wyu-logo.png"
+            alt="WYU Logo"
+            class="h-full w-full object-contain p-1"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg class="hidden h-6 w-6 text-brand-forest" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 2.18l6 2.25v4.66c0 4.08-2.61 7.91-6 8.91-3.39-1-6-4.83-6-8.91V6.43l6-2.25z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-lg font-bold tracking-wider text-brand-forest">WYU E-SPORTS ASSOCIATION</div>
+          <p data-i18n="footer_loc" class="text-xs text-slate-600">West Yangon University • Htantabin Township, Yangon, Myanmar</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-3 md:items-end">
+        <div class="flex items-center gap-2.5">
+          <a href="#" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-lg border border-brand-border bg-white text-xs font-bold text-brand-forest transition hover:bg-brand-emerald hover:text-white">FB</a>
+          <a href="#" aria-label="TikTok" class="flex h-9 w-9 items-center justify-center rounded-lg border border-brand-border bg-white text-xs font-bold text-brand-forest transition hover:bg-brand-emerald hover:text-white">TT</a>
+          <a href="#" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-lg border border-brand-border bg-white text-xs font-bold text-brand-forest transition hover:bg-brand-emerald hover:text-white">TG</a>
+        </div>
+        <p data-i18n="footer_copy" class="text-xs text-slate-500">&copy; 2026 WYU E-Sports Association. Student-run community site.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Rulebook Modal -->
+  <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl border border-brand-border bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-start justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span data-i18n="modal_kicker" class="text-[11px] font-bold uppercase tracking-widest text-brand-emerald">Official Rulebook</span>
+          <h3 id="modal-title" class="font-display text-2xl font-bold uppercase text-brand-forest">Tournament Rules</h3>
+        </div>
+        <button onclick="closeRulesModal()" class="rounded-lg p-1 text-slate-400 transition hover:bg-mint hover:text-brand-forest">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul id="modal-rules-list" class="list-disc space-y-2 pl-5 text-sm text-slate-700"></ul>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeRulesModal()" data-i18n="btn_close" class="rounded-lg border border-brand-border px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-600 hover:bg-mint">
+          Close
+        </button>
+        <a href="#join" onclick="closeRulesModal()" data-i18n="nav_apply" class="rounded-lg bg-brand-forest px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-emerald">
+          Apply Now
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Full Bilingual Dictionary (EN / MY)
+    const translations = {
+      en: {
+        nav_home: 'Home', nav_about: 'About', nav_games: 'Games', nav_tournaments: 'Tournaments',
+        nav_join: 'Join Us', nav_apply: 'Apply Now',
+        hero_badge: 'Official Student E-Sports Hub',
+        hero_title_1: 'Unity.', hero_title_2: 'Strategy.', hero_title_3: 'Victory.',
+        hero_desc: 'Welcome to the <strong class="text-brand-forest">West Yangon University (WYU) E-Sports Association</strong>. Connect with campus players, compete in organized tournaments, and represent our university in MLBB, PUBG Mobile, and eFootball.',
+        hero_cta_join: 'Join Association', hero_cta_tournaments: 'View Tournaments',
+        featured_label: 'Featured Tournament', featured_title: 'MLBB VEC 2026 Campus Qualifier',
+        featured_desc: 'Form your 5-player roster and battle to represent West Yangon University on the official stage.',
+        featured_date_label: 'Start Date', featured_format_label: 'Format',
+        btn_view_rules: 'View Rulebook', btn_rules: 'Open Rulebook', btn_close: 'Close',
+        status_reg_open: 'Registration Open', status_upcoming: 'Upcoming',
+        status_recruiting: 'Recruiting', status_tryouts: 'Open Tryouts',
+        stat_members: 'Members', stat_tournaments: 'Tournaments', stat_games: 'Core Games', stat_founded: 'Founded',
+        about_kicker: 'About Us', about_title: 'West Yangon University E-Sports Association',
+        about_p1: 'Founded by students for students at our Htantabin Township campus, the <strong class="text-slate-900">WYU E-Sports Association</strong> brings together competitive and casual gamers from every major and year. We promote healthy gaming culture, teamwork, and sportsmanship.',
+        about_p2: 'From weekly custom scrims to official inter-university qualifiers, we give students a structured platform to grow as players, shoutcasters, and event organizers.',
+        pillar_1_title: '01. Community', pillar_1_desc: 'A welcoming campus network to meet teammates and build lasting friendships.',
+        pillar_2_title: '02. Fair Play', pillar_2_desc: 'Transparent rules, verified rosters, and respectful competition in every bracket.',
+        pillar_3_title: '03. Skill Growth', pillar_3_desc: 'Regular practice lobbies and strategy sharing with experienced captains.',
+        pillar_4_title: '04. Media & Design', pillar_4_desc: 'Roles for student graphic designers, video editors, and live shoutcasters.',
+        games_kicker: 'Our Divisions', games_title: 'Games & Divisions',
+        game_mlbb_desc: 'Our flagship division featuring structured 5-player squads, weekly scrims, and campus qualifiers.',
+        game_mlbb_cta: 'Apply for MLBB',
+        game_pubg_desc: 'Tactical custom rooms across Erangel, Miramar, and Sanhok testing squad comms and rotations.',
+        game_pubg_cta: 'Apply for PUBG Mobile',
+        game_ef_desc: 'Competitive solo football matches where tactics and quick reflexes crown the WYU champion.',
+        game_ef_cta: 'Apply for eFootball',
+        tourn_kicker: 'Compete', tourn_title: 'Tournaments & Events', tourn_sub_cta: 'Register as Member →',
+        tourn_1_title: 'MLBB VEC Qualifier', tourn_1_desc: 'Official West Yangon University qualifier. The winning squad advances as the official WYU representative team.',
+        tourn_2_title: 'PUBG Mobile Cup', tourn_2_desc: '4-map custom room championship open to all WYU students. Squads of 4 with verified mobile-only fair play.',
+        join_kicker: 'Join The Squad', join_title: 'Member Application', join_desc: 'Open to all current West Yangon University students. Submit your details below.',
+        form_name: 'Full Name *', form_major: 'Major & Year *', form_sid: 'Student ID *',
+        form_game: 'Preferred Game *', form_ign: 'In-Game Name / ID *', form_contact: 'Telegram / Phone *',
+        opt_select: 'Select a Division',
+        ph_name: 'e.g., Kyaw Zin Htet', ph_major: 'e.g., Physics - 3rd Year',
+        ph_sid: 'e.g., WYU-2025-1042', ph_ign: 'e.g., WYU_Leaf (12345678)', ph_contact: 'e.g., @username or 09xxxxxxxxx',
+        form_error: 'Please fill in all required fields before submitting your application.',
+        form_submit: 'Submit Application',
+        success_title: 'Application Received!', success_p1: 'Thank you,',
+        success_p2: 'Your application for the', success_p3: 'division has been recorded. Our admins will contact you soon via Telegram/Phone.',
+        btn_another: 'Submit Another Application',
+        modal_kicker: 'Official Rulebook',
+        footer_loc: 'West Yangon University • Htantabin Township, Yangon, Myanmar',
+        footer_copy: '© 2026 WYU E-Sports Association. Student-run community site.'
+      },
+      my: {
+        nav_home: 'ပင်မ', nav_about: 'အကြောင်း', nav_games: 'ဂိမ်းများ', nav_tournaments: 'ပြိုင်ပွဲများ',
+        nav_join: 'အသင်းဝင်ရန်', nav_apply: 'လျှောက်ထားမည်',
+        hero_badge: 'တရားဝင် ကျောင်းသား E-Sports စင်တာ',
+        hero_title_1: 'စည်းလုံးမှု။', hero_title_2: 'နည်းဗျူဟာ။', hero_title_3: 'အောင်မြင်မှု။',
+        hero_desc: '<strong class="text-brand-forest">အနောက်ရန်ကုန်တက္ကသိုလ် (WYU) E-Sports Association</strong> မှ ကြိုဆိုပါတယ်။ ကျောင်းတွင်းကစားသမားတွေနဲ့ ချိတ်ဆက်ပြီး MLBB, PUBG Mobile နဲ့ eFootball ပြိုင်ပွဲတွေမှာ WYU ကိုယ်စားပြု ယှဉ်ပြိုင်လိုက်ပါ။',
+        hero_cta_join: 'အသင်းဝင်လျှောက်ရန်', hero_cta_tournaments: 'ပြိုင်ပွဲများကြည့်ရန်',
+        featured_label: 'အဓိကပြိုင်ပွဲ', featured_title: 'MLBB VEC 2026 ကျောင်းတွင်းခြေစစ်ပွဲ',
+        featured_desc: 'အဖွဲ့ဝင် ၅ ဦးစုဖွဲ့ပြီး အနောက်ရန်ကုန်တက္ကသိုလ် ကိုယ်စားပြုခွင့်ရရှိရန် ယှဉ်ပြိုင်လိုက်ပါ။',
+        featured_date_label: 'စတင်မည့်ရက်', featured_format_label: 'ပြိုင်ပွဲပုံစံ',
+        btn_view_rules: 'စည်းကမ်းစာအုပ်ကြည့်ရန်', btn_rules: 'စည်းကမ်းစာအုပ်ဖွင့်ရန်', btn_close: 'ပိတ်မည်',
+        status_reg_open: 'စာရင်းသွင်းနိုင်ပြီ', status_upcoming: 'လာမည့်ပြိုင်ပွဲ',
+        status_recruiting: 'အဖွဲ့ဝင်ခေါ်နေသည်', status_tryouts: 'လူရွေးပွဲဖွင့်ထားသည်',
+        stat_members: 'အသင်းဝင်များ', stat_tournaments: 'ပြိုင်ပွဲများ', stat_games: 'အဓိကဂိမ်းများ', stat_founded: 'တည်ထောင်နှစ်',
+        about_kicker: 'ကျွန်ုပ်တို့အကြောင်း', about_title: 'အနောက်ရန်ကုန်တက္ကသိုလ် E-Sports အဖွဲ့အစည်း',
+        about_p1: 'ထန်းတပင်မြို့နယ်ရှိ ကျောင်းဝင်းတွင် ကျောင်းသားများ ဦးစီးတည်ထောင်ထားသော <strong class="text-slate-900">WYU E-Sports Association</strong> သည် မေဂျာပေါင်းစုံမှ ဂိမ်းဝါသနာရှင်များကို စုစည်းပေးထားပြီး စည်းလုံးညီညွတ်မှုနှင့် အားကစားစိတ်ဓာတ်ကို မြှင့်တင်ပေးပါသည်။',
+        about_p2: 'အပတ်စဉ် လေ့ကျင့်ပွဲများမှစ၍ တက္ကသိုလ်ပေါင်းစုံ ခြေစစ်ပွဲများအထိ ကစားသမားများ၊ တင်ဆက်သူများနှင့် ပွဲစီစဉ်သူများအတွက် စနစ်တကျ ဖန်တီးပေးထားပါသည်။',
+        pillar_1_title: '၀၁။ အသိုင်းအဝိုင်း', pillar_1_desc: 'အသင်းဖော်ကောင်းများ ရှာဖွေနိုင်ပြီး မိတ်ဆွေဖွဲ့နိုင်သည့် ကျောင်းတွင်းကွန်ရက်။',
+        pillar_2_title: '၀၂။ မျှတသောယှဉ်ပြိုင်မှု', pillar_2_desc: 'ပွင့်လင်းမြင်သာသော စည်းကမ်းချက်များနှင့် လေးစားမှုရှိသော ပြိုင်ပွဲစနစ်။',
+        pillar_3_title: '၀၃။ စွမ်းရည်မြှင့်တင်ခြင်း', pillar_3_desc: 'ပုံမှန် လေ့ကျင့်ခန်းများနှင့် အသင်းခေါင်းဆောင်များ၏ နည်းဗျူဟာ မျှဝေမှုများ။',
+        pillar_4_title: '၀၄။ မီဒီယာနှင့် ဒီဇိုင်း', pillar_4_desc: 'ဂရပ်ဖစ်ဒီဇိုင်နာ၊ ဗီဒီယိုတည်းဖြတ်သူနှင့် Shoutcaster များအတွက် အခွင့်အလမ်းများ။',
+        games_kicker: 'ကျွန်ုပ်တို့၏ အဖွဲ့ခွဲများ', games_title: 'ဂိမ်းနှင့် အဖွဲ့ခွဲများ',
+        game_mlbb_desc: 'အဖွဲ့ဝင် ၅ ဦးစနစ်၊ အပတ်စဉ် လေ့ကျင့်ပွဲများနှင့် ကျောင်းတွင်းခြေစစ်ပွဲများ ပါဝင်သည့် အဓိကဌာနခွဲ။',
+        game_mlbb_cta: 'MLBB လျှောက်ရန်',
+        game_pubg_desc: 'Erangel, Miramar နှင့် Sanhok မြေပုံများတွင် အဖွဲ့လိုက် ဗျူဟာစမ်းသပ်သည့် Custom Room ပြိုင်ပွဲများ။',
+        game_pubg_cta: 'PUBG Mobile လျှောက်ရန်',
+        game_ef_desc: 'ဗျူဟာနှင့် တုံ့ပြန်မှုမြန်ဆန်ခြင်းတို့ဖြင့် WYU ချန်ပီယံကို ဆုံးဖြတ်မည့် 1v1 ဘောလုံးပြိုင်ပွဲ။',
+        game_ef_cta: 'eFootball လျှောက်ရန်',
+        tourn_kicker: 'ယှဉ်ပြိုင်မှု', tourn_title: 'ပြိုင်ပွဲနှင့် ပွဲစဉ်များ', tourn_sub_cta: 'အသင်းဝင်အဖြစ် စာရင်းသွင်းရန် →',
+        tourn_1_title: 'MLBB VEC ခြေစစ်ပွဲ', tourn_1_desc: 'အနောက်ရန်ကုန်တက္ကသိုလ် တရားဝင်ခြေစစ်ပွဲ။ အနိုင်ရအသင်းသည် WYU ကိုယ်စားပြုအဖြစ် တက်ရောက်မည်။',
+        tourn_2_title: 'PUBG Mobile ဖလား', tourn_2_desc: 'WYU ကျောင်းသားအားလုံး ပါဝင်နိုင်သည့် 4-map ဖလားပြိုင်ပွဲ။ ဖုန်းဖြင့်သာ ယှဉ်ပြိုင်ရမည်။',
+        join_kicker: 'အဖွဲ့ဝင်ဖြစ်ရန်', join_title: 'အသင်းဝင်လျှောက်လွှာ', join_desc: 'အနောက်ရန်ကုန်တက္ကသိုလ် ကျောင်းသား၊ ကျောင်းသူအားလုံး အောက်တွင် ဖြည့်စွက်လျှောက်ထားနိုင်ပါသည်။',
+        form_name: 'အမည်အပြည့်အစုံ *', form_major: 'မေဂျာနှင့် နှစ် *', form_sid: 'ကျောင်းသားကတ်နံပါတ် *',
+        form_game: 'ရွေးချယ်မည့်ဂိမ်း *', form_ign: 'ဂိမ်းအမည် / ID *', form_contact: 'Telegram / ဖုန်းနံပါတ် *',
+        opt_select: 'ဂိမ်းအဖွဲ့ခွဲ ရွေးချယ်ပါ',
+        ph_name: 'ဥပမာ - ကျော်ဇင်ထက်', ph_major: 'ဥပမာ - Physics - တတိယနှစ်',
+        ph_sid: 'ဥပမာ - WYU-2025-1042', ph_ign: 'ဥပမာ - WYU_Leaf (12345678)', ph_contact: 'ဥပမာ - @username သို့မဟုတ် 09xxxxxxxxx',
+        form_error: 'ကျေးဇူးပြု၍ လိုအပ်သော အချက်အလက်များအားလုံးကို ပြည့်စုံစွာ ဖြည့်စွက်ပေးပါ။',
+        form_submit: 'လျှောက်လွှာတင်မည်',
+        success_title: 'လျှောက်လွှာလက်ခံရရှိပါပြီ!', success_p1: 'ကျေးဇူးတင်ပါတယ်',
+        success_p2: 'သင်၏', success_p3: 'အဖွဲ့ခွဲအတွက် လျှောက်လွှာကို မှတ်တမ်းတင်ပြီးပါပြီ။ Admin များမှ မကြာမီ ဆက်သွယ်ပါမည်။',
+        btn_another: 'နောက်ထပ်လျှောက်လွှာတင်မည်',
+        modal_kicker: 'တရားဝင်စည်းကမ်းစာအုပ်',
+        footer_loc: 'အနောက်ရန်ကုန်တက္ကသိုလ် • ထန်းတပင်မြို့နယ်၊ ရန်ကုန်မြို့',
+        footer_copy: '© 2026 WYU E-Sports Association။ ကျောင်းသားများ ဦးစီးသော အသိုင်းအဝိုင်းဝဘ်ဆိုက်။'
+      }
+    };
+
+    // Tournament Rulebook Data (EN / MY)
+    const rulesData = {
+      mlbb: {
+        en: {
+          title: 'MLBB VEC Qualifier',
+          rules: [
+            'All 5 starting players + 1 optional substitute must be current WYU students.',
+            'Custom Draft Pick (5v5) lobby; no emulators or third-party scripts allowed.',
+            'Group Stage: BO1 | Playoffs: BO3 | Grand Final: BO5.',
+            'Teams must check in 15 minutes before match time via Telegram.'
+          ]
+        },
+        my: {
+          title: 'MLBB VEC ခြေစစ်ပွဲ',
+          rules: [
+            'အဓိကကစားသမား ၅ ဦးနှင့် အရန် ၁ ဦး (ရှိလျှင်) အားလုံး WYU ကျောင်းသားများ ဖြစ်ရမည်။',
+            'Custom Draft Pick (5v5) ဖြင့်သာ ကစားရမည်။ Emulator/Scripts များ တားမြစ်သည်။',
+            'အုပ်စုပွဲစဉ်: BO1 | ရှုံးထွက်အဆင့်: BO3 | ဗိုလ်လုပွဲ: BO5။',
+            'ပွဲချိန်မတိုင်မီ ၁၅ မိနစ်ကြို၍ Telegram တွင် Check-in ဝင်ရမည်။'
+          ]
+        }
+      },
+      pubg: {
+        en: {
+          title: 'PUBG Mobile Cup',
+          rules: [
+            'Squad mode (4 players per team). At least 3 players must hold WYU Student IDs.',
+            'Mobile devices only (tablets and emulators are strictly prohibited).',
+            '4-Match Series: Erangel, Miramar, Sanhok, and Erangel.',
+            'Official PMGC placement points + 1 point per elimination.'
+          ]
+        },
+        my: {
+          title: 'PUBG Mobile ဖလား',
+          rules: [
+            'Squad mode (တစ်သင်း ၄ ဦး)။ အနည်းဆုံး ၃ ဦးသည် WYU ကျောင်းသားကတ်ရှိရမည်။',
+            'ဖုန်းဖြင့်သာ ကစားရမည် (Tablet/Emulator များ လုံးဝခွင့်မပြုပါ)။',
+            'ပွဲစဉ် ၄ ပွဲ: Erangel, Miramar, Sanhok နှင့် Erangel။',
+            'PMGC placement points + 1 kill = 1 point စနစ်။'
+          ]
+        }
+      }
+    };
+
+    // Language Switcher State
+    let currentLang = localStorage.getItem('wyu_lang') || 'en';
+    const langToggleBtn = document.getElementById('lang-toggle-btn');
+    const langEnPill = document.getElementById('lang-en-pill');
+    const langMmPill = document.getElementById('lang-mm-pill');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('wyu_lang', lang);
+      document.documentElement.lang = lang === 'my' ? 'my' : 'en';
+
+      if (lang === 'en') {
+        langEnPill.className = 'rounded-full bg-brand-emerald px-2.5 py-1 text-white transition';
+        langMmPill.className = 'rounded-full px-2.5 py-1 text-slate-600 transition';
+      } else {
+        langEnPill.className = 'rounded-full px-2.5 py-1 text-slate-600 transition';
+        langMmPill.className = 'rounded-full bg-brand-emerald px-2.5 py-1 text-white transition';
+      }
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'my' : 'en');
+    });
+
+    applyLanguage(currentLang);
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Rulebook Modal Logic
+    const rulesModal = document.getElementById('rules-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalRulesList = document.getElementById('modal-rules-list');
+
+    function openRulesModal(gameKey) {
+      const data = rulesData[gameKey]?.[currentLang] || rulesData[gameKey]?.en;
+      if (!data) return;
+      modalTitle.textContent = data.title;
+      modalRulesList.innerHTML = data.rules.map(rule => `<li>${rule}</li>`).join('');
+      rulesModal.classList.remove('hidden');
+      rulesModal.classList.add('flex');
+    }
+
+    function closeRulesModal() {
+      rulesModal.classList.add('hidden');
+      rulesModal.classList.remove('flex');
+    }
+
+    rulesModal.addEventListener('click', (e) => {
+      if (e.target === rulesModal) closeRulesModal();
+    });
+
+    // Application Form Validation & Local Confirmation
+    const form = document.getElementById('application-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+    const confirmName = document.getElementById('confirm-name');
+    const confirmGame = document.getElementById('confirm-game');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const majorYear = document.getElementById('majorYear').value.trim();
+      const studentId = document.getElementById('studentId').value.trim();
+      const preferredGame = document.getElementById('preferredGame').value;
+      const ign = document.getElementById('ign').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+
+      if (!fullName || !majorYear || !studentId || !preferredGame || !ign || !contact) {
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('wyu_esports_applications') || '[]');
+        existing.push({ fullName, majorYear, studentId, preferredGame, ign, contact, submittedAt: new Date().toISOString() });
+        localStorage.setItem('wyu_esports_applications', JSON.stringify(existing));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+
+      confirmName.textContent = fullName;
+      confirmGame.textContent = preferredGame;
+      form.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      form.reset();
+      formSuccess.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
